@@ -22,6 +22,30 @@ The topdirectories within this repo are CI, CINDERCI, PACKAGING and SCRIPTS
 * **Scripts:**
     The scripts directory contains logic to deploy environments using Jenkins
 
+```
+Example structure of test libraries
+ci
+cinderci
+packaging
+scripts
+
+ci.config
+ci.lib
+ci.scripts
+ci.tests
+
+ci.lib.validation
+ci.lib.setup
+
+ci.lib.validation.store
+ci.lib.validation.backend
+ci.lib.validation.framework
+
+ci.lib.setup.store
+ci.lib.setup.backend
+ci.lib.setup.framework
+```
+
 # Usage
 To be able to use the integrationtests, the pythonpath must first be updated. This can be done like so:  
 `source /etc/profile.d/ovs.sh`  
@@ -81,7 +105,7 @@ ci.lib.setup.framework
   - Run tests (master and your own in parallel and check if everything succeeded ==> this is not to break the master branch and falsify the results.)
   - Validate by yourself
   - Create pull request 
-  - Validate by 3rth party
+  - Validate by 3rd party
   - Merge
   - Done!
 
