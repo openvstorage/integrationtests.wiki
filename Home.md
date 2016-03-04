@@ -12,7 +12,8 @@ The topdirectories within this repo are CI, CINDERCI, PACKAGING and SCRIPTS
 * Ci
     The ci directory contains all logic regarding the autotests itself, it consists out of 4 subdirectories: config, lib, scripts, tests  
     - Config: Configuration files used by the integrationtests  
-    - Lib: Generic libraries for set up and validation, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...)  
+    - Setup Lib: (Generic) libraries for setup, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...)
+    - Validation Lib: (Generic) libraries for validation of setup, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...) 
     - Scripts: Scripts used mainly to commit testresults to TestRail  
     - Tests: The testsuites itself  
 * Cinderci
