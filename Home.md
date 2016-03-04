@@ -53,4 +53,41 @@ To run a test, simply copy/paste a testcase from above output and run it
 Its also possible to run entire testclasses, testmodules or testsuites by just copy/pasting up until the desired depth  
 `autotests.run('ci.tests.backend.test_alba.TestALBA')`  
 `autotests.run('ci.tests.backend.test_alba')`  
-`autotests.run('ci.tests.backend')`  
+`autotests.run('ci.tests.backend')`
+
+# Implementing your own tests
+
+To contribute your own autotests to this repo you have to follow the rules of conduct:
+- Seperate setup, validation and autotests through the default QA structure:
+```
+ci.tests
+ci.lib.validation
+ci.lib.setup
+
+ci.lib.validation.store
+ci.lib.validation.backend
+ci.lib.validation.framework
+
+ci.lib.setup.store
+ci.lib.setup.backend
+ci.lib.setup.framework
+```
+
+- When creating autotests, you add your test to `ci.tests`. *Because we are working with NOSE*, all autotest methods need to *end* with `_test()` and files need to end with `_test.py`
+
+- When you contribute your autotest: 
+  - Make a new branch
+  - Adjust your autotest
+  - Run tests (master and your own in parallel and check if everything succeeded ==> this is not to break the master branch and falsify the results.)
+  - Validate by yourself
+  - Create pull request 
+  - Validate by 3rth party
+  - Merge
+  - Done!
+
+- Make your tests as modulair and independant as possible. (Don't depend on other autotests **only** on the libraries)
+
+- Make your code as generic and flexible as possible (Tests need to *PASS* on hyper-scale and hyperconverged)
+
+- Make it possible to work with external settings/configuration
+
