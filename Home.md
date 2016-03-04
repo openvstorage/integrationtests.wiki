@@ -9,18 +9,17 @@ The integration tests can be installed like this:
 
 # Structure
 The topdirectories within this repo are CI, CINDERCI, PACKAGING and SCRIPTS
-* Ci
+* **Ci:**
     The ci directory contains all logic regarding the autotests itself, it consists out of 4 subdirectories: config, lib, scripts, tests  
-    - Config: Configuration files used by the integrationtests  
-    - Setup Lib: (Generic) libraries for setup, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...)
-    - Validation Lib: (Generic) libraries for validation of setup, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...) 
-    - Scripts: Scripts used mainly to commit testresults to TestRail  
-    - Tests: The testsuites itself  
-* Cinderci
+    - **Config:** Configuration files used by the integrationtests  
+    - **Lib:** (Generic) libraries for setup and validation, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...)
+    - **Scripts:** Scripts used mainly to commit testresults to TestRail  
+    - **Tests:** The testsuites itself  
+* **Cinderci:**
     The cinderci directory contais logic regarding devstack tests and deployment (Deprecated)
-* Packaging
+* **Packaging:**
     The packaging directory contains logic to create the openvstorage-test package
-* Scripts
+* **Scripts:**
     The scripts directory contains logic to deploy environments using Jenkins
 
 # Usage
