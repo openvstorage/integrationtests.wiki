@@ -214,4 +214,5 @@ ci.tests.arakoon.extend_promote_demote_test.ArakoonValidation.main runs actual t
 Test environments are installed and configured afterwards with a certain configuration used during all test runs.
 This is handled by the Workflow in the setup-runner repo (which is a private to OpenvStorage)
 
-## Test runs are handled by autotests.py which also stores test resuls in testrail
+## Test runs
+Test runs are handled by autotests.py which also stores test results in testrail
