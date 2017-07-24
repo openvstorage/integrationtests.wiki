@@ -20,7 +20,7 @@ The topdirectories within this repo are CI and PACKAGING
 
 # Usage
 `ipython`
-`from ci.autotests import Autotests`
+`from ci.autotests import AutoTests`
 
 ### Listing tests
 `AutoTests.list_tests()`
