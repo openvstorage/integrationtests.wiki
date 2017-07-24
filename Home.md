@@ -1,6 +1,7 @@
 # Introduction
 This repository contains all there is to know about the automated tests
-The tests rely on the python nose framework and thus all testsuites, testfiles, testmodules, testclasses and testcases must be compliant to the definition nose relies on.
+The tests rely on the python nose framework
+All testsuites, testfiles, testmodules, testclasses and testcases must be compliant to the definition nose relies on.
 ***
 
 The integration tests can be installed like this:  
@@ -8,29 +9,16 @@ The integration tests can be installed like this:
 
 # Structure
 The topdirectories within this repo are CI and PACKAGING
-* **Ci:**
-    The ci directory contains all logic regarding the autotests itself, it consists out of 4 subdirectories: config, api_lib, scenario_helpers and scenarios  
+* **ci:**
+    The ci directory contains all logic regarding the autotests itself:
     - **api_lib:** (Generic) libraries for setup and validation, which on their turn consist out of 3 subdirectories: backend (Ceph, Swift, ALBa, ...), framework (vDisk, vMachine, vPool,...), store (Arakoon, Memcache, Pyrakoon, ...)
-    - **Config:** Configuration files used by the integration tests  
-    - **Scripts:** Scripts used mainly to commit testresults to TestRail  
-    - **Tests:** The testsuites itself  
-* **Packaging:**
+    - **config:** Configuration files used by the integration tests  
+    - **scenario_helpers:** Test helper libraries
+    - **scenarios:** Actual test runs  
+* **packaging:**
     The packaging directory contains logic to create the openvstorage-test package
 
-```
-Example structure of test libraries
-ci
-packaging
-
-ci.api_lib
-ci.config
-ci.scenario_helpers
-ci.scenarios
-
-```
-
 # Usage
-
 `ipython`
 `from ci.autotests import Autotests`
 
@@ -72,7 +60,7 @@ Out[2]:
  'ci.scenarios.vDisk.advanced_dtl_vdisk_test']
 ```
 
-### Run tests
+### Running tests
 To run a test, simply copy/paste a testcase from above output and run it  
 
 `Autotests.run('ci.scenarios.vDisk.advanced_dtl_vdisk_test')`
@@ -81,9 +69,8 @@ Its also possible to run entire testclasses, testmodules or testsuites by just c
 `AutoTests.run('ci.scenarios.installation')`
 `AutoTests.run('ci.scenarios.healthcheck')`
 
-# Implementing your own tests
+# Implementing tests
 
-To contribute your own autotests to this repo you have to follow the rules of conduct:
 - Separate setup, validation and autotests through the default QA structure:
 ```
 ci.tests
