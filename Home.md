@@ -126,90 +126,92 @@ integrationtests
                \_ be_0001_add_and_remove_backend_test/main.py
           \_ ...
 ```  
-The directories api, arakoon, backend and so on all contain an \_\_init\_\_.py file  
-The same directories can contain several other files containing testcode  
-If you want nose to detect tests, the tests must be defined within this directory tree: ci.tests.<testsuite> AND the test class, must start with Test, eg: TestArakoon  
-All specific testcases, must then contain \_test, test\_, \_Test or Test\_ to be picked up by nose  
+The directories arakoon, backend all contain an \_\_init\_\_.py file  
+For each test a new directory is created containing:
+- __init__.py
+- main.py
+
+
+Nose requirements:
+- directory ends with _test
+- example test structure:
+
+```
+# Copyright (C) 2016 iNuron NV
+#
+# This file is part of Open vStorage Open Source Edition (OSE),
+# as available from
+#
+#      http://www.openvstorage.org and
+#      http://www.openvstorage.com.
+#
+# This file is free software; you can redistribute it and/or modify it
+# under the terms of the GNU Affero General Public License v3 (GNU AGPLv3)
+# as published by the Free Software Foundation, in version 3 as it comes
+# in the LICENSE.txt file of the Open vStorage OSE distribution.
+#
+# Open vStorage is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY of any kind.
+
+
+class ArakoonValidation(CIConstants):
+
+    CASE_TYPE = 'FUNCTIONAL'
+    TEST_NAME = "ci_scenario_arakoon_validation"
+    LOGGER = LogHandler.get(source="scenario", name="ci_scenario_arakoon_validation")
+
+    def __init__(self):
+        pass
+
+    def main(blocked):
+        """
+        Run all required methods for the test
+        :param blocked: was the test blocked by other test?
+        :return: results of test
+        :rtype: dict
+        """
+        _ = blocked
+        return ArakoonValidation.validate_cluster()
+
+    @staticmethod
+    def validate_cluster(cluster_name='ovsdb'):
+        """
+        Validate if the chosen cluster is
+         * deployed on all required nodes
+         * running on all required nodes
+         * working correctly on all required nodes
+
+        :param cluster_name: name of a existing arakoon cluster (DEFAULT=ovsdb)
+        :type cluster_name: str
+        :return:
+        """
+
+        ### TEST LOGIC ###
+
+def run(blocked=False):
+    """
+    Run a test
+
+    :param blocked: was the test blocked by other test?
+    :return: results of test
+    :rtype: dict
+    """
+    return ArakoonValidation().main(blocked)
+
+if __name__ == "__main__":
+    run()
+```
 
 ## Definitions
 
 ci.tests.arakoon is considered a test package  
 ci.tests.arakoon.extend_promote_demote_test is considered a test module  
-ci.tests.arakoon.extend_promote_demote_test.TestArakoon is considered a test class  
-ci.tests.arakoon.extend_promote_demote_test.TestArakoon.ar_0001_validate_create_extend_shrink_delete_cluster_test is considered a test case  
+ci.tests.arakoon.extend_promote_demote_test.ArakoonValidation is considered a test class  
+ci.tests.arakoon.extend_promote_demote_test.ArakoonValidation.main runs actual test case
 
 ## Setup and teardown
 
-### Explanation
-Code in the setup can be used to deploy several things in order for the tests to be able to be executed  
-Eg: The vDisk testcases require a vPool to be present, this vPool could be deployed and validated in the setup code of the vDisk testsuite  
+Test environments are installed and configured afterwards with a certain configuration used during all test runs.
+This is handled by the Workflow in the setup-runner repo (which is a private to OpenvStorage)
 
-Code in the teardown can be used to clean up several things that was deployed in the setup and/or during the several executed testcases  
-Eg: The vDisk testcases required a vPool, so the teardown can clean this up again  
-
-The point of all of this is to maintain a clean environment for each subsequent testsuite, so they can be executed entirely independent of eachother
-
-### Options
-Setup and teardown can be defined on several levels:
-
-#### Package
-To define setup and or teardown on package level, the setup and teardown must be defined in the \_\_init\_\_.py file inside the testsuite, eg: ci.tests.arakoon.\_\_init\_\_.py  
-The setup can be named: setup, setup_package, setUp, or setUpPackage  
-The teardown can be named: teardown, teardown_package, tearDown or tearDownPackage  
-
-Eg: You have a structure like this:  
-* ci.tests.arakoon.arakoon_1_test.py  
-* ci.tests.arakoon.arakoon_2_test.py  
-
-If autotests are executed like this:  
-```
-from ci import autotests
-autotests.run('ci.tests.arakoon')
-autotests.run('ci.tests.arakoon.arakoon_1_test')
-autotests.run('ci.tests.arakoon.arakoon_2_test')
-autotests.run('ci.tests.arakoon.arakoon_1_test.TestClass1')
-autotests.run('ci.tests.arakoon.arakoon_1_test.TestClass2.test1')
-```
-In all of the above cases the setup will be executed as initial step (if present) and the teardown will be executed as very last step of code execution (if present)
-
-#### Module
-To define setup and or teardown on module level, the setup and teardown must be defined in the module inside the testsuite, eg: ci.tests.arakoon.arakoon_1_test.py  
-The setup and teardown code must be defined within the module, but not within any class inside the module  
-The setup can be named: setup, setup_module, setUp or setUpModule  
-The teardown can be named: teardown, teardown_module, or tearDownModule  
-
-Eg: You have a structure like this:  
-* ci.tests.arakoon.arakoon_1_test.py  
-* ci.tests.arakoon.arakoon_2_test.py  
-
-If autotests are executed like this:  
-```
-from ci import autotests
-autotests.run('ci.tests.arakoon')
-autotests.run('ci.tests.arakoon.arakoon_1_test')
-autotests.run('ci.tests.arakoon.arakoon_2_test')
-autotests.run('ci.tests.arakoon.arakoon_1_test.TestClass1')
-autotests.run('ci.tests.arakoon.arakoon_1_test.TestClass2.test1')
-```
-In all of the above cases the setup will be executed after the package setup has been executed (if present) and the teardown will be executed after the package teardown has been executed (if present)
-
-#### Class
-To define setup and or teardown on class level, the setup and teardown must be defined in the class inside the module inside the testsuite, eg: ci.tests.arakoon.arakoon_1_test.TestArakoon  
-The setup can be named: setup_class, setupClass, setUpClass  
-The teardown can be named: teardown_class, teardownClass, tearDownClass  
-
-Eg: You have a structure like this:  
-* ci.tests.arakoon.arakoon_1_test/main.py  
-* ci.tests.arakoon.arakoon_2_test/main.py  
-
-If autotests are executed like this:  
-```
-from ci.autotests import Autotests
-Autotests.run('ci.tests.arakoon')
-Autotests.run('ci.tests.arakoon.arakoon_1_test')
-Autotests.run('ci.tests.arakoon.arakoon_2_test')
-Autotests.run('ci.tests.arakoon.arakoon_1_test.TestClass1')
-Autotests.run('ci.tests.arakoon.arakoon_1_test.TestClass2.test1')
-```
-In all of the above cases the setup will be executed after the package and module setup have been executed (if present) AND BEFORE EVERY SEPARATE TESTCASE  
-In all of the above cases the teardown will be executed after the package and module teardown have been executed (if present) AND AFTER EVERY SEPARATE TESTCASE  
+## Test runs are handled by autotests.py which also stores test resuls in testrail
